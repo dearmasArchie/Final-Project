@@ -25,13 +25,17 @@ namespace SignalLost
         const float AutoAdvanceSeconds = 4.5f;
 
         System.Action onFinished;
+        string[] pages;
         CanvasGroup group;
         TMP_Text body;
         TMP_Text hint;
         bool skipAll;
 
         /// <summary>Shows the intro on top of everything and calls onFinished when it ends. Font is borrowed from the menu text.</summary>
-        public static void Show(TMP_FontAsset font, System.Action onFinished)
+        public static void Show(TMP_FontAsset font, System.Action onFinished) => Show(font, Pages, onFinished);
+
+        /// <summary>Same screen with other pages (the ending's epilogue).</summary>
+        public static void Show(TMP_FontAsset font, string[] pages, System.Action onFinished)
         {
             var go = new GameObject("IntroSequence", typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
             var canvas = go.GetComponent<Canvas>();
@@ -44,6 +48,7 @@ namespace SignalLost
 
             var intro = go.AddComponent<IntroSequence>();
             intro.onFinished = onFinished;
+            intro.pages = pages;
             intro.group = go.GetComponent<CanvasGroup>();
             intro.group.alpha = 0f;
 
@@ -88,7 +93,7 @@ namespace SignalLost
         IEnumerator Run()
         {
             yield return FadeGroup(0f, 1f, 0.5f);
-            foreach (var page in Pages)
+            foreach (var page in pages)
             {
                 if (skipAll) break;
                 body.text = page;

@@ -118,6 +118,13 @@ namespace SignalLost
         /// <summary>0 = empty, 1 = full.</summary>
         public void SetStamina(float normalized) => SetFill(staminaFill, normalized);
 
+        /// <summary>Hides or shows the whole HUD (used by the ending sequence).</summary>
+        public void SetVisible(bool visible)
+        {
+            if (!TryGetComponent<CanvasGroup>(out var group)) group = gameObject.AddComponent<CanvasGroup>();
+            group.alpha = visible ? 1f : 0f;
+        }
+
         public void SetAmmo(int magazine, int reserve) => ammoText.text = $"{magazine} / {reserve}";
 
         public void SetObjective(string text) => objectiveText.text = text;

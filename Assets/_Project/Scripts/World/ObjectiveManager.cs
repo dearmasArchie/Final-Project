@@ -65,7 +65,11 @@ namespace SignalLost
                 return gm.IsCleared(WiringPuzzle.SolvedId)
                     ? "Return to the freight elevator"
                     : "Rewire the elevator junction box in the hub";
-            if (gm.IsCleared(BossController.DefeatedId)) return "Board the extraction boat";
+            if (gm.IsCleared(BossController.DefeatedId))
+            {
+                if (RescueReyes.Required && !RescueReyes.Carrying) return "Go back to the safe room and pick up Dr. Reyes";
+                return RescueReyes.Carrying ? "Carry Dr. Reyes to the extraction boat" : "Board the extraction boat";
+            }
             if (gm.IsCleared(WaveSpawner.CompletedId)) return "Take the service road to the pier and destroy Unit 00-Titan";
             if (!gm.HasFuse(3)) return "Climb to the radio tower and take Override Fuse 3";
             return "Insert the fuses at the radio tower console";

@@ -1010,6 +1010,9 @@ GameObject:
   - component: {fileID: 425035762}
   - component: {fileID: 425035764}
   - component: {fileID: 425035763}
+  - component: {fileID: 425035767}
+  - component: {fileID: 425035766}
+  - component: {fileID: 425035765}
   m_Layer: 0
   m_Name: CreditsScroll
   m_TagString: Untagged
@@ -1081,6 +1084,59 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!114 &425035765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425035761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11890739d6eb7704c96a5b1ae6858327, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SignalLost.CreditsScroller
+  wheelPixels: 90
+  keyPixelsPerSecond: 420
+  pagePixels: 380
+--- !u!114 &425035766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425035761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &425035767
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425035761}
+  m_CullTransparentMesh: 1
 --- !u!1 &440298895
 GameObject:
   m_ObjectHideFlags: 0
@@ -1391,32 +1447,30 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "PROJECT OUTPOST: SIGNAL LOST\nIT 402W Final Project \u2013 Bulacan State
-    University\nTeam: [Insert team names]\n\nBuilt with Unity 6 (Universal Render
-    Pipeline).\n\n\nTEXTURES, SKY AND MODELS \u2013 Poly Haven (polyhaven.com), CC0
-    public domain\nTextures: Aerial Grass Rock, Brown Mud Leaves 01, Rocky Terrain
-    02, Coast Sand Rocks 02, Concrete Floor Worn 001, Concrete Wall 008, Metal Plate\nSky:
-    Belfast Sunset (Pure Sky)\nModels: Boulder 01, Rock Moss Set 01, Barrel 01, Wooden
-    Crate 01, Wooden Military Crate, Medical Box, Metal Jerrycan, Power Box 01, Utility
-    Box 01, Caged Hanging Light, Industrial Caged Sconce, Steel Frame Shelves 01,
-    Portable Generator, Vintage Radio Transceiver, Modular Chainlink Fence\n\nAUDIO
-    \u2013 OpenGameArt (opengameart.org), CC0 public domain\n\"Boss Battle (loop)\"
-    by pro-sensory \u2013 boss music\n\"50 CC0 Sci-Fi SFX\" by rubberduck \u2013
-    weapon, laser and alarm sounds\n\"100 CC0 SFX\" by rubberduck \u2013 impacts,
-    explosions and interface sounds\n\"Different steps on wood, stone, leaves, gravel
-    and mud\" by TinyWorlds \u2013 footsteps\nSiren, radio static, crackle, hum,
-    servo, alert beep, stomp and click sounds were generated for this project (public
-    domain)\n\nUNITY ASSET STORE (Asset Store EULA)\nSci-Fi Robots Bundle (Robert,
-    Engie) \u2013 Same Gev Dudios\nSci-fi Pistol [PBR] \u2013 StarGames studio\nConifers
-    [BOTD] \u2013 forst\nParticle Pack \u2013 Unity Technologies\nFree Laser Weapons
-    \u2013 Daniel SoundsGood\nSci-Fi Music Loops Pack \u2013 Robson Cozendey (\"Cut
-    Scene\" for exploration, \"Space Battle\" for combat)\n\nSKETCHFAB \u2013 CC
-    BY 4.0\nBuster Drone \u2013 LaVADraGoN\nYellow Heavy Robot 8K \u2013 Martark\nSmall
-    Motorboat \u2013 Tijmen Matthys\nBattery cell model \u2013 Sketchfab (author
-    and license to be confirmed)\nCartridge Fuse model \u2013 Sketchfab (author and
-    license to be confirmed)\n\nANIMATION, UI AND FONTS\nMixamo animations \u2013
-    Adobe (royalty-free)\nFantasy UI Borders \u2013 Kenney (kenney.nl), CC0\nRajdhani
-    font \u2013 Indian Type Foundry (SIL Open Font License)\nLiberation Sans (TextMesh
-    Pro default) \u2013 SIL Open Font License\n"
+    University\nTeam: [Insert team names]\n\n\n\n\nTEXTURES, SKY AND MODELS \u2013
+    Poly Haven (polyhaven.com), CC0 public domain\nTextures: Aerial Grass Rock, Brown
+    Mud Leaves 01, Rocky Terrain 02, Coast Sand Rocks 02, Concrete Floor Worn 001,
+    Concrete Wall 008, Metal Plate\nSky: Belfast Sunset (Pure Sky)\nModels: Boulder
+    01, Rock Moss Set 01, Barrel 01, Wooden Crate 01, Wooden Military Crate, Medical
+    Box, Metal Jerrycan, Power Box 01, Utility Box 01, Caged Hanging Light, Industrial
+    Caged Sconce, Steel Frame Shelves 01, Portable Generator, Vintage Radio Transceiver,
+    Modular Chainlink Fence\n\nAUDIO \u2013 OpenGameArt (opengameart.org), CC0 public
+    domain\n\"Boss Battle (loop)\" by pro-sensory \u2013 boss music\n\"50 CC0 Sci-Fi
+    SFX\" by rubberduck \u2013 weapon, laser and alarm sounds\n\"100 CC0 SFX\" by
+    rubberduck \u2013 impacts, explosions and interface sounds\n\"Different steps
+    on wood, stone, leaves, gravel and mud\" by TinyWorlds \u2013 footsteps\nSiren,
+    radio static, crackle, hum, servo, alert beep, stomp and click sounds\n\nUNITY
+    ASSET STORE (Asset Store EULA)\nSci-Fi Robots Bundle (Robert, Engie) \u2013 Same
+    Gev Dudios\nSci-fi Pistol [PBR] \u2013 StarGames studio\nConifers [BOTD] \u2013
+    forst\nParticle Pack \u2013 Unity Technologies\nFree Laser Weapons \u2013 Daniel
+    SoundsGood\nSci-Fi Music Loops Pack \u2013 Robson Cozendey (\"Cut Scene\" for
+    exploration, \"Space Battle\" for combat)\n\nSKETCHFAB \u2013 CC BY 4.0\nBuster
+    Drone \u2013 LaVADraGoN\nYellow Heavy Robot 8K \u2013 Martark\nSmall Motorboat
+    \u2013 Tijmen Matthys\nBattery cell model \u2013 Sketchfab\nCartridge Fuse model
+    \u2013 Sketchfab\n\nANIMATION, UI AND FONTS\nMixamo animations \u2013 Adobe (royalty-free)\nFantasy
+    UI Borders \u2013 Kenney (kenney.nl), CC0\nRajdhani font \u2013 Indian Type Foundry
+    (SIL Open Font License)\nLiberation Sans (TextMesh Pro default) \u2013 SIL Open
+    Font License\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5ec4bc28859fd7d4e9fb5268e6bc9be3, type: 2}
   m_sharedMaterial: {fileID: -3847979349357120507, guid: 5ec4bc28859fd7d4e9fb5268e6bc9be3, type: 2}
@@ -6578,7 +6632,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Scroll with the mouse wheel
+  m_text: Scroll with the mouse wheel or the Up / Down keys
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5ec4bc28859fd7d4e9fb5268e6bc9be3, type: 2}
   m_sharedMaterial: {fileID: -3847979349357120507, guid: 5ec4bc28859fd7d4e9fb5268e6bc9be3, type: 2}
@@ -7920,13 +7974,15 @@ MonoBehaviour:
 
     Sprint  Left Shift     Jump  Space
 
-    Pulse
-    Fire  Left Click (hold)
+    Crouch 
+    Left Ctrl (hold)
 
-    Overload Beam  Hold Right Click, release
+    Pulse Fire  Left Click (hold)
 
-    Reload 
-    R          Interact  E
+    Overload Beam  Hold
+    Right Click, release
+
+    Reload  R          Interact  E
 
     Pause  Esc'
   m_isRightToLeft: 0

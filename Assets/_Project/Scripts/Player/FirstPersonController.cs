@@ -22,6 +22,11 @@ namespace SignalLost
         [SerializeField] float regenPerSecond = 18f;
         [SerializeField] float regenDelay = 1f;
 
+        [Header("Crouch (hold Left Ctrl)")]
+        [SerializeField, Tooltip("Capsule height while crouched")] float crouchHeight = 1.1f;
+        [SerializeField, Range(0.2f, 1f), Tooltip("Walking speed while crouched, as a fraction of normal")] float crouchSpeedFactor = 0.5f;
+        [SerializeField, Tooltip("How fast the player lowers and rises")] float crouchTransitionSpeed = 9f;
+
         [Header("Look")]
         [Tooltip("Degrees per mouse pixel at sensitivity 1. The Settings menu scales this.")]
         [SerializeField] float baseLookSpeed = 0.1f;
@@ -33,6 +38,14 @@ namespace SignalLost
         float stamina;
         float regenTimer;
 
+        float standingHeight;
+        Vector3 standingCenter;
+        float crouchBlend;                 // 0 standing, 1 fully crouched
+        CameraShake cameraShake;
+        Vector3 cameraRestPosition;
+
+        public bool IsCrouching { get; private set; }
+
         public float Stamina01 => stamina / maxStamina;
         public bool IsSprinting { get; private set; }
 
@@ -41,6 +54,13 @@ namespace SignalLost
             controller = GetComponent<CharacterController>();
             input = GetComponent<PlayerInputReader>();
             stamina = maxStamina;
+            standingHeight = controller.height;
+            standingCenter = controller.center;
+            if (cameraPivot != null)
+            {
+                cameraShake = cameraPivot.GetComponent<CameraShake>();
+                cameraRestPosition = cameraPivot.localPosition;
+            }
             if (!TryGetComponent<FootstepPlayer>(out _)) gameObject.AddComponent<FootstepPlayer>();
             if (!TryGetComponent<FallRecovery>(out _)) gameObject.AddComponent<FallRecovery>();
         }
@@ -53,6 +73,7 @@ namespace SignalLost
             if (Time.timeScale == 0f) return;
 
             if (Cursor.lockState == CursorLockMode.Locked) UpdateLook();
+            UpdateCrouch();
             UpdateMovement();
             UpdateStamina();
 
@@ -71,10 +92,12 @@ namespace SignalLost
         void UpdateMovement()
         {
             Vector2 move2 = Vector2.ClampMagnitude(input.Move.ReadValue<Vector2>(), 1f);
-            bool wantsSprint = input.Sprint.IsPressed() && move2.y > 0.1f;
+            bool wantsSprint = input.Sprint.IsPressed() && move2.y > 0.1f && !RescueReyes.Carrying && !IsCrouching;
             IsSprinting = wantsSprint && stamina > 0f;
 
             float speed = IsSprinting ? sprintSpeed : walkSpeed;
+            if (RescueReyes.Carrying) speed *= RescueReyes.CarrySpeedFactor;
+            if (IsCrouching) speed *= crouchSpeedFactor;
             Vector3 move = transform.TransformDirection(new Vector3(move2.x, 0f, move2.y)) * speed;
 
             if (controller.isGrounded)
@@ -85,6 +108,45 @@ namespace SignalLost
             verticalVelocity += gravity * Time.deltaTime;
             move.y = verticalVelocity;
             controller.Move(move * Time.deltaTime);
+        }
+
+        /// <summary>Hold Left Ctrl to crouch; the player only stands back up when there is room overhead.</summary>
+        void UpdateCrouch()
+        {
+            if (input.Crouch.IsPressed()) IsCrouching = true;
+            else if (IsCrouching && CanStandUp()) IsCrouching = false;
+
+            crouchBlend = Mathf.MoveTowards(crouchBlend, IsCrouching ? 1f : 0f, crouchTransitionSpeed * Time.deltaTime);
+            ApplyCrouch();
+        }
+
+        void ApplyCrouch()
+        {
+            float height = Mathf.Lerp(standingHeight, crouchHeight, Mathf.SmoothStep(0f, 1f, crouchBlend));
+            float drop = standingHeight - height;
+            controller.height = height;
+            controller.center = standingCenter + Vector3.down * (drop / 2f);   // the feet stay where they are, the top comes down
+
+            Vector3 offset = Vector3.down * drop;                               // the eyes come down with the top of the capsule
+            if (cameraShake != null) cameraShake.BaseOffset = offset;
+            else if (cameraPivot != null) cameraPivot.localPosition = cameraRestPosition + offset;
+        }
+
+        bool CanStandUp()
+        {
+            float radius = controller.radius;
+            Vector3 feet = transform.position + transform.TransformVector(standingCenter) - Vector3.up * (standingHeight / 2f);
+            Vector3 bottom = feet + Vector3.up * (crouchHeight - radius);
+            Vector3 top = feet + Vector3.up * (standingHeight - radius);
+            return !Physics.CheckCapsule(bottom, top, radius * 0.9f, ~(1 << gameObject.layer), QueryTriggerInteraction.Ignore);
+        }
+
+        /// <summary>Stand up at once (the ending puts the player on the boat).</summary>
+        public void ResetCrouch()
+        {
+            IsCrouching = false;
+            crouchBlend = 0f;
+            if (controller != null) ApplyCrouch();
         }
 
         void UpdateStamina()

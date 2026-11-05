@@ -9,8 +9,9 @@ namespace SignalLost
     /// Phase 1 "Riot Shield" (500 → 250 HP): advances behind its shield and fires shootable plasma orbs.
     /// An Overload Beam drops the shield and exposes the two shoulder vents, the only place it takes damage.
     /// Phase 2 "Pylon Tether" (250 → 0 HP): stops at the pier, tethers to two power pylons and becomes invulnerable,
-    /// stomps out shockwave rings to jump over, and calls in two Recon Stingers. Destroying both pylons stuns it
-    /// and exposes the chest core (double damage); when the stun ends the pylons reboot at half health.
+    /// stomps out shockwave rings to jump over, and calls in two Recon Stingers. Destroying both pylons cuts it loose: it is
+    /// stunned (no attacks), its chest core is exposed (double damage) and it lumbers toward the player. When the stun ends the
+    /// pylons reboot at half health and it walks back to its post at the pier to re-tether.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent), typeof(Health))]
     public class BossController : MonoBehaviour
@@ -48,6 +49,7 @@ namespace SignalLost
         float volleyTimer = 3f;
         float stompTimer;
         float stunTimer;
+        Vector3 post;   // where the Titan stood when it tethered; it returns here after being cut loose
         MaterialPropertyBlock coreBlock;
 
         public Health Health { get; private set; }
@@ -123,6 +125,7 @@ namespace SignalLost
             Sfx.Play("siren", transform.position);
             agent.ResetPath();
             agent.isStopped = true;
+            post = transform.position;
             riotShield.gameObject.SetActive(false);
             for (int i = 0; i < tethers.Length && i < pylons.Length; i++) tethers[i].Connect(tetherAnchor, pylons[i].TetherPoint);
             stompTimer = 2f;
@@ -140,9 +143,15 @@ namespace SignalLost
             if (Stunned)
             {
                 stunTimer -= Time.deltaTime;
+                WalkToward(player.position, keepDistance);   // cut loose from the pylons, it can move again
+                FacePlayer(45f);
                 if (stunTimer <= 0f) EndStun();
                 return;
             }
+
+            // Re-tethered: back to its post if it was lured away, then it stands and attacks again
+            if (Vector3.Distance(transform.position, post) > 0.6f) WalkToward(post, 0.3f);
+            else HoldPosition();
 
             FacePlayer(30f);
             FireOrbsWhenReady(volleyInterval + 2f);
@@ -170,7 +179,7 @@ namespace SignalLost
             // Both pylons down: stunned, core exposed
             stunTimer = stunDuration;
             SetCoreGlow(true);
-            if (HUDController.Instance != null) HUDController.Instance.ShowToast("CORE EXPOSED – SHOOT THE CHEST!");
+            if (HUDController.Instance != null) HUDController.Instance.ShowToast("TITAN CUT LOOSE – SHOOT THE CHEST!");
             UpdateBar();
         }
 
@@ -188,6 +197,24 @@ namespace SignalLost
         }
 
         // ------------------------------------------------------------------ shared
+
+        void WalkToward(Vector3 target, float stopDistance)
+        {
+            if (!agent.enabled || !agent.isOnNavMesh) return;
+            if (Vector3.Distance(transform.position, target) > stopDistance)
+            {
+                agent.isStopped = false;
+                agent.SetDestination(target);
+            }
+            else HoldPosition();
+        }
+
+        void HoldPosition()
+        {
+            if (!agent.enabled || !agent.isOnNavMesh) return;
+            agent.ResetPath();
+            agent.isStopped = true;
+        }
 
         void FireOrbsWhenReady(float interval)
         {
@@ -226,6 +253,7 @@ namespace SignalLost
             ExplosionFlash.Spawn(transform.position + Vector3.up * 2.5f, 6f);
             foreach (var pylon in pylons) pylon.gameObject.SetActive(false);
             onDefeated.Invoke();
+            EndingSequence.OnBossDefeated();
             ObjectiveManager.RefreshNow();
             Destroy(gameObject, 0.2f);
         }
@@ -242,7 +270,7 @@ namespace SignalLost
         void UpdateBar()
         {
             if (HUDController.Instance == null) return;
-            string state = !InPhase2 ? "" : Stunned ? "  –  CORE EXPOSED" : "  –  TETHERED";
+            string state = !InPhase2 ? "" : Stunned ? "  –  CORE EXPOSED, UNTETHERED" : "  –  TETHERED";
             HUDController.Instance.SetEventBar(displayName + state, Health.Current / Health.Max);
         }
 

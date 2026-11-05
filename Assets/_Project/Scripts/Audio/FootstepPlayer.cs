@@ -51,7 +51,7 @@ namespace SignalLost
             if (travelled >= (sprinting ? strideSprint : strideWalk))
             {
                 travelled = 0f;
-                Step(sprinting ? 1f : 0.7f);
+                Step(sprinting ? 1f : fpc != null && fpc.IsCrouching ? 0.3f : 0.7f);   // quiet while crouched
             }
         }
 

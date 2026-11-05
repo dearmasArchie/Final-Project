@@ -297,7 +297,7 @@ namespace SignalLost.EditorTools
 
             var controlsPanel = Panel(root.transform, "ControlsPanel", "CONTROLS");
             Label(controlsPanel, "Text",
-                "Move  WASD          Look  Mouse\nSprint  Left Shift     Jump  Space\n" +
+                "Move  WASD          Look  Mouse\nSprint  Left Shift     Jump  Space\nCrouch  Left Ctrl (hold)\n" +
                 "Pulse Fire  Left Click (hold)\nOverload Beam  Hold Right Click, release\n" +
                 "Reload  R          Interact  E\nPause  Esc", 26, new Vector2(0, 80), new Vector2(900, 300));
             var controlsBack = MakeButton(controlsPanel, "Back", 4);
@@ -451,7 +451,7 @@ namespace SignalLost.EditorTools
                 "That's an Aegis Warden. Its shield stops pulse shots – break it with an Overload Beam or a barrel, or get around it.");
             var uploadLine = RadioEvent(radio, "Radio_UploadDone",
                 "Signal's out – a boat is coming! But something huge just woke up at the pier. Take the service road and stop it!");
-            var bossLine = RadioEvent(radio, "Radio_BossDown", "You did it! The boat's at the dock – get on board, now!");
+            var bossLine = RadioEvent(radio, "Radio_BossDown", "You did it! The boat's at the dock, but I can't walk – come back to the safe room for me, hurry, the Purge is still counting down!");
 
             // Checkpoints
             CheckpointVolume(root.transform, "CP3", At(125, 109), 180f, new Vector3(6, 4, 6), Checkpoint.Condition.HasFusesOneAndTwo);

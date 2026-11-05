@@ -13,6 +13,7 @@ namespace SignalLost
         public InputAction Look { get; private set; }
         public InputAction Jump { get; private set; }
         public InputAction Sprint { get; private set; }
+        public InputAction Crouch { get; private set; }
         public InputAction Fire { get; private set; }
         public InputAction AltFire { get; private set; }
         public InputAction Reload { get; private set; }
@@ -36,6 +37,8 @@ namespace SignalLost
             Jump.AddBinding("<Gamepad>/buttonSouth");
             Sprint = new InputAction("Sprint", InputActionType.Button, "<Keyboard>/leftShift");
             Sprint.AddBinding("<Gamepad>/leftStickPress");
+            Crouch = new InputAction("Crouch", InputActionType.Button, "<Keyboard>/leftCtrl");
+            Crouch.AddBinding("<Gamepad>/buttonEast");
             Fire = new InputAction("Fire", InputActionType.Button, "<Mouse>/leftButton");
             Fire.AddBinding("<Gamepad>/rightTrigger");
             AltFire = new InputAction("AltFire", InputActionType.Button, "<Mouse>/rightButton");
@@ -47,7 +50,7 @@ namespace SignalLost
             Pause = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             Pause.AddBinding("<Gamepad>/start");
 
-            all = new[] { Move, Look, Jump, Sprint, Fire, AltFire, Reload, Interact, Pause };
+            all = new[] { Move, Look, Jump, Sprint, Crouch, Fire, AltFire, Reload, Interact, Pause };
         }
 
         void OnEnable()

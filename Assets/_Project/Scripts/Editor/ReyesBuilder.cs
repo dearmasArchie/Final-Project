@@ -11,7 +11,7 @@ namespace SignalLost.EditorTools
     /// <summary>
     /// Dr. Reyes as a real character: builds a prefab from the "scientist" FBX (Art/Dr. Reyes) with one coherent outfit (head,
     /// hair, eyes, glasses, shirt, lab coat, pants, body), URP materials from its textures, the Mixamo Sitting Idle animation,
-    /// and a splinted leg. Dress() then swaps the greybox capsule's look for it and sits her on a bedroll, keeping the capsule's
+    /// and a splinted leg. Dress() then swaps the greybox capsule's look for it and sits him on a bedroll, keeping the capsule's
     /// collider and dialogue. Run by the island detail pass (art-details).
     /// </summary>
     public static class ReyesBuilder
@@ -144,7 +144,7 @@ namespace SignalLost.EditorTools
             return mat;
         }
 
-        /// <summary>A bandaged, splinted right shin (she has a broken leg): cloth wraps and two boards parented to the leg bone.</summary>
+        /// <summary>A bandaged, splinted right shin (he has a broken leg): cloth wraps and two boards parented to the leg bone.</summary>
         static void AddSplint(Transform root)
         {
             Transform Find(string name) => root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
@@ -225,7 +225,7 @@ namespace SignalLost.EditorTools
             model.transform.localPosition = Vector3.zero;
             model.transform.localRotation = Quaternion.identity;
 
-            // Sitting Idle is a seated-on-the-floor pose, so she gets a bedroll under her and a medical box beside her
+            // Sitting Idle is a seated-on-the-floor pose, so he gets a bedroll under him and a medical box beside her
             var props = new GameObject("ReyesCamp").transform;
             props.SetParent(root, false);
             Quaternion rot = holder.rotation;

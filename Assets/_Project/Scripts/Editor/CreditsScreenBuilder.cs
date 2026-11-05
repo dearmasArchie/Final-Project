@@ -38,7 +38,7 @@ namespace SignalLost.EditorTools
                 if (old != null) Object.DestroyImmediate(old.gameObject);
             }
 
-            var scrollGo = new GameObject("CreditsScroll", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect));
+            var scrollGo = new GameObject("CreditsScroll", typeof(RectTransform), typeof(RectMask2D), typeof(Image), typeof(ScrollRect), typeof(CreditsScroller));
             scrollGo.transform.SetParent(panel, false);
             var view = (RectTransform)scrollGo.transform;
             view.anchorMin = view.anchorMax = new Vector2(0.5f, 0.5f);
@@ -64,6 +64,10 @@ namespace SignalLost.EditorTools
             text.text = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Resources/Credits.txt").text;
             textGo.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+            var catcher = scrollGo.GetComponent<Image>();    // an invisible, clickable surface so dragging the list works
+            catcher.color = new Color(0f, 0f, 0f, 0f);
+            catcher.raycastTarget = true;
+
             var scroll = scrollGo.GetComponent<ScrollRect>();
             scroll.viewport = view;
             scroll.content = content;
@@ -75,7 +79,7 @@ namespace SignalLost.EditorTools
             var hintGo = new GameObject("ScrollHint", typeof(RectTransform), typeof(TextMeshProUGUI));
             hintGo.transform.SetParent(panel, false);
             var hint = hintGo.GetComponent<TextMeshProUGUI>();
-            hint.text = "Scroll with the mouse wheel";
+            hint.text = "Scroll with the mouse wheel or the Up / Down keys";
             hint.fontSize = 18f;
             hint.alignment = TextAlignmentOptions.Center;
             hint.raycastTarget = false;

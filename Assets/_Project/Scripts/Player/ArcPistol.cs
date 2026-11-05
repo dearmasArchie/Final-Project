@@ -69,8 +69,9 @@ namespace SignalLost
 
         void Update()
         {
-            if (model != null && model.activeSelf != Equipped) model.SetActive(Equipped);
-            if (!Equipped || Time.timeScale == 0f || Cursor.lockState != CursorLockMode.Locked)
+            bool gunVisible = Equipped && !RescueReyes.Carrying;   // both hands are full while carrying Dr. Reyes
+            if (model != null && model.activeSelf != gunVisible) model.SetActive(gunVisible);
+            if (!Equipped || Time.timeScale == 0f || Cursor.lockState != CursorLockMode.Locked || RescueReyes.Carrying)
             {
                 CancelCharge();
                 return;

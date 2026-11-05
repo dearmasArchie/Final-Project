@@ -58,7 +58,7 @@ Simple puzzles break up the combat, each a different kind of thinking. All rando
 
 Outpost 14 is an isolated island facility that researches energy weapons. You are a combat engineer who arrived on the morning supply run. Minutes after you land, a lightning strike corrupts OVERSEER, the facility's security AI. It flags all personnel as intruders, turns its security drones and humanoid robot guards hostile, shuts down the radio tower (the "lost signal"), and starts a **20-minute Purge Protocol** that will turn the island's defense grid on everything still alive. The supply boat flees without you.
 
-You shelter in the coastal safe room with **Dr. Reyes**, an injured scientist who cannot walk. She explains the only way out: the radio tower needs three override fuses to transmit a distress signal. Two fuses are in the underground utility wings; the third is held at the tower compound. Once the signal is out, a rescue boat can reach the pier. Dr. Reyes stays in the safe room and guides you by radio for the rest of the game.
+You shelter in the coastal safe room with **Dr. Reyes**, an injured scientist who cannot walk. He explains the only way out: the radio tower needs three override fuses to transmit a distress signal. Two fuses are in the underground utility wings; the third is held at the tower compound. Once the signal is out, a rescue boat can reach the pier. Dr. Reyes stays in the safe room and guides you by radio until the Titan falls; then you must go back and carry him to the boat.
 
 When the signal goes out, OVERSEER deploys its final defense, **Unit 00-Titan**, to hold the pier and stop the extraction. A storm rolls in with it: rain, darker light, grey fog, a rougher sea, and lightning with thunder.
 
@@ -79,7 +79,7 @@ When the signal goes out, OVERSEER deploys its final defense, **Unit 00-Titan**,
 
 ### Win Condition
 
-Cross the plank bridge from the pier to the extraction boat after Unit 00-Titan is destroyed and board it. This opens the Victory screen: "Extraction Successful" with a rank (S to C from time left and accuracy), the run stats, a winning song, and Play Again, Main Menu and Quit buttons.
+After Unit 00-Titan is destroyed, Dr. Reyes calls over the radio for rescue: go back to the safe room, press E to pick him up, then carry him to the pier (the purge timer keeps running, you walk slower and can't shoot while carrying) and board the extraction boat. When the Titan falls, OVERSEER speaks its last words over the radio and the lights flicker. Boarding plays an ending sequence (about 25 seconds, Esc skips the ride): the boat pulls away from the pier as the storm clears, Dr. Reyes (now on board) talks, the camera drifts toward the island and the player can look around, the island's reactor as the island is destroyed in an armageddon of fireballs, a white flash, a shockwave and a sky turning blood orange, with slow motion at the biggest blast, and epilogue text pages tell what happened afterward. Then the Victory screen opens: "Extraction Successful" with a rank (S to C from time left and accuracy), the run stats, a winning song, and Play Again, Main Menu and Quit buttons.
 
 ### Lose Conditions
 
@@ -136,7 +136,7 @@ The player interacts through a 3-meter camera raycast. Any object implementing `
 
 | # | Interaction | Description |
 | :---- | :---- | :---- |
-| 1 | **NPC dialogue** | Dr. Reyes opens a briefing panel (5 lines, E to advance) and sends the player to the maintenance bunker. She speaks by radio afterwards. |
+| 1 | **NPC dialogue** | Dr. Reyes opens a briefing panel (5 lines, E to advance) and sends the player to the maintenance bunker. He speaks by radio afterwards, and after the Titan falls the player picks him up (E) and carries him to the boat. |
 | 2 | **Doors and keypads** | Wall keypads open sliding airlocks. Locked doors show a red light and the reason (`Requires: Arc Pistol`). |
 | 3 | **Freight elevator** | Scene transition with a fade. Going down needs the Arc Pistol and main power; going up needs Fuses 1 and 2 and the rewired junction box. A light above each panel shows red (locked) or green (ready). |
 | 4 | **Pickups and fuse console** | Override Fuses, Battery Clips (+12 ammo), Medkits (+35 HP, max 100). Fuses are placed into the radio console one at a time. |
@@ -240,7 +240,7 @@ The arena is the pier, with shipping containers for cover, two power pylons, a r
 * At half health (500 HP) the Titan's repair systems kick in and it heals back to full 1000 HP as Phase 2 begins, so the second half of the fight is a full health bar.
 * The Titan backs up to the end of the pier. Laser tethers connect it to two power pylons and make it invulnerable. Two Recon Stingers spawn.
 * Every 6 seconds it stomps, sending out an expanding shockwave ring the player must jump over (20 damage if hit).
-* Destroying both pylons (100 HP each) stuns the Titan for 5 seconds and exposes its chest core, which takes double damage. When the stun ends, the pylons reboot at half health and the cycle repeats. The numbers are tuned so Phase 2 takes about two cycles.
+* Destroying both pylons (100 HP each) cuts the Titan loose: each pylon explodes in a burst of sparks and keeps crackling while it is down. For 5 seconds the Titan is stunned (no attacks), its chest core is exposed and takes double damage, and it lumbers toward the player. When the stun ends, the pylons reboot at half health, the Titan walks back to its post at the pier and re-tethers, and the cycle repeats. The numbers are tuned so Phase 2 takes about two cycles.
 * At 0 HP the Titan collapses in an explosion, and the boat's ramp lowers.
 
 ---
@@ -309,6 +309,7 @@ Realistic PBR models lit by a photographed sunset sky (HDRI), with post-processi
 | :---- | :---- |
 | Move / Look | WASD / Mouse |
 | Sprint / Jump | Left Shift / Space |
+| Crouch | Left Ctrl (hold): lower and quieter, half speed, no sprint; stands up only when there is room |
 | Pulse Fire / Overload Beam | Left-click / Hold right-click |
 | Reload / Interact | R / E |
 | Pause | Esc |

@@ -301,6 +301,7 @@ namespace SignalLost.EditorTools
             dso.FindProperty("persistentId").stringValue = "Briefing";
             dso.FindProperty("objectiveOnFinish").stringValue = "Find the armory code in the maintenance bunker northwest of the safe room";
             dso.ApplyModifiedPropertiesWithoutUndo();
+            reyes.AddComponent<RescueReyes>();   // after the Titan falls, the player carries him to the boat
 
             BuildCodeBunker(Group(root, "MaintenanceBunker"), terrain);
 

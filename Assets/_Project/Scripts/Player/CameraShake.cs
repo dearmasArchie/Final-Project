@@ -8,6 +8,9 @@ namespace SignalLost
         public static CameraShake Instance { get; private set; }
 
         Vector3 basePosition;
+
+        /// <summary>Moves the camera's resting position (crouching lowers it); shakes are added on top.</summary>
+        public Vector3 BaseOffset { get; set; }
         float strength;
         float timeLeft;
         float duration;
@@ -34,12 +37,12 @@ namespace SignalLost
         {
             if (timeLeft <= 0f)
             {
-                transform.localPosition = basePosition;
+                transform.localPosition = basePosition + BaseOffset;
                 return;
             }
             timeLeft -= Time.deltaTime;
             float fade = Mathf.Clamp01(timeLeft / duration);
-            transform.localPosition = basePosition + Random.insideUnitSphere * strength * fade;
+            transform.localPosition = basePosition + BaseOffset + Random.insideUnitSphere * strength * fade;
         }
     }
 }

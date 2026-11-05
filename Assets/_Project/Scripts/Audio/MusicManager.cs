@@ -16,6 +16,13 @@ namespace SignalLost
         static MusicManager instance;
 
         AudioSource victorySource;
+        bool muted;
+
+        /// <summary>Silences the normal music (the boat ride has only water and the island going up); the victory song still plays.</summary>
+        public static void SetMuted(bool muted)
+        {
+            if (instance != null) instance.muted = muted;
+        }
         bool victoryPlaying;
 
         /// <summary>The winning song: everything else fades out and the victory track plays, even while the game is paused.</summary>
@@ -36,6 +43,7 @@ namespace SignalLost
             var library = Sfx.Library;
             if (library == null || library.victory == null) return;
             victoryPlaying = true;
+            muted = false;
             foreach (var s in sources) { s.Stop(); s.volume = 0f; }
             if (victorySource == null)
             {
@@ -100,6 +108,16 @@ namespace SignalLost
         void Update()
         {
             if (victoryPlaying) return;
+            if (muted)
+            {
+                foreach (var s in sources)
+                {
+                    s.volume = Mathf.MoveTowards(s.volume, 0f, Time.unscaledDeltaTime / 1.2f);
+                    if (s.volume <= 0f && s.isPlaying) s.Stop();
+                }
+                target = null;   // pick a track again when the music comes back
+                return;
+            }
             var library = Sfx.Library;
             Mood mood = CurrentMood();
             AudioClip wanted = mood == Mood.Boss ? library.boss : mood == Mood.Combat ? library.combat : library.exploration;

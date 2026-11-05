@@ -26,7 +26,8 @@ namespace SignalLost
         {
             yield return new WaitForSeconds(fuseDelay);
             Vector3 center = transform.position + Vector3.up * 0.5f;
-            ExplosionFlash.Spawn(center, radius);
+            ImpactFx.Explosion(center, radius * 0.3f);          // a Particle Pack fireball, about as wide as the blast
+            ShakeNearbyCamera(center);
             ArcPistol.RaiseNoise(center);
 
             var damaged = new HashSet<Component>();
@@ -43,6 +44,14 @@ namespace SignalLost
                 target.TakeDamage(amount, DamageType.Explosion, center);
             }
             Destroy(gameObject);
+        }
+
+        /// <summary>A jolt for a player close to the blast.</summary>
+        void ShakeNearbyCamera(Vector3 center)
+        {
+            if (CameraShake.Instance == null) return;
+            float distance = Vector3.Distance(CameraShake.Instance.transform.position, center);
+            if (distance < radius * 4f) CameraShake.Instance.Shake(Mathf.Lerp(0.18f, 0.03f, distance / (radius * 4f)), 0.4f);
         }
 
         void OnDrawGizmosSelected()

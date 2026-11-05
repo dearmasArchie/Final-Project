@@ -81,7 +81,7 @@ namespace SignalLost.EditorTools
             water.name = "Ocean";
             water.transform.SetParent(root.transform);
             water.transform.position = new Vector3(125, 4f, 125);
-            water.transform.localScale = new Vector3(40, 1, 40);
+            water.transform.localScale = new Vector3(120, 1, 120);   // 1200 m wide, so the ending boat ride never reaches the edge
             Object.DestroyImmediate(water.GetComponent<Collider>());
             water.GetComponent<Renderer>().sharedMaterial = waterMat;
 

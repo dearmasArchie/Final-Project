@@ -14,6 +14,7 @@ namespace SignalLost
     {
         [SerializeField] Material rainMaterial;
         [SerializeField, Tooltip("Seconds to go from clear to full storm")] float fadeSeconds = 8f;
+        [SerializeField, Tooltip("Seconds for the storm to clear once the Titan is dead")] float clearSeconds = 3f;
         [SerializeField, Range(0.1f, 1f), Tooltip("Sun brightness at full storm, as a fraction of the clear value")] float sunDimming = 0.7f;
         [SerializeField] int rainRate = 1800;
 
@@ -39,6 +40,11 @@ namespace SignalLost
         static readonly Color StormSun = new Color(0.62f, 0.7f, 0.82f);
         static readonly Color StormSky = new Color(0.34f, 0.4f, 0.48f);
         static readonly Color StormFog = new Color(0.24f, 0.27f, 0.31f);
+
+        /// <summary>Set by the ending: the storm blows over while the boat leaves.</summary>
+        public static bool Calm { get; set; }
+
+        void Awake() => Calm = false;
 
         public float Intensity => intensity;
         public float SunIntensity => sun != null ? sun.intensity : 0f;
@@ -140,11 +146,13 @@ namespace SignalLost
         void Update()
         {
             var gm = GameManager.Instance;
-            bool fight = gm != null && gm.IsCleared(WaveSpawner.CompletedId);
+            bool titanDown = gm != null && gm.IsCleared(BossController.DefeatedId);
+            bool fight = gm != null && gm.IsCleared(WaveSpawner.CompletedId) && !Calm && !titanDown;   // the rain stops when the Titan is killed
             float target = fight ? 1f : 0f;
             if (first) { intensity = target; first = false; }       // already past the upload: no fade
             float before = intensity;
-            intensity = Mathf.MoveTowards(intensity, target, Time.deltaTime / Mathf.Max(0.1f, fadeSeconds));
+            float seconds = target < intensity ? clearSeconds : fadeSeconds;   // the sky clears faster than the storm builds
+            intensity = Mathf.MoveTowards(intensity, target, Time.deltaTime / Mathf.Max(0.1f, seconds));
             if (intensity != before || (intensity > 0f && lastGiUpdate == 0f)) Apply(intensity);
 
             if (player == null)
